@@ -1,0 +1,325 @@
+{
+  "eda": {
+    "rows": 4119,
+    "columns": 21,
+    "duplicate_rows": 0,
+    "missing_nan_cells": 0,
+    "target_counts": {
+      "no": 3668,
+      "yes": 451
+    },
+    "positive_rate": 0.1095,
+    "unknown_categorical_counts": {
+      "job": 39,
+      "marital": 11,
+      "education": 167,
+      "default": 803,
+      "housing": 105,
+      "loan": 105
+    },
+    "pdays_999_count": 3959,
+    "pdays_999_pct": 96.12,
+    "duration_zero_count": 1,
+    "numeric_features_all": [
+      "age",
+      "duration",
+      "campaign",
+      "pdays",
+      "previous",
+      "emp.var.rate",
+      "cons.price.idx",
+      "cons.conf.idx",
+      "euribor3m",
+      "nr.employed"
+    ],
+    "categorical_features_all": [
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "month",
+      "day_of_week",
+      "poutcome"
+    ]
+  },
+  "split": {
+    "train_rows": 3295,
+    "test_rows": 824,
+    "train_positive": 361,
+    "test_positive": 90,
+    "allowed_features": [
+      "age",
+      "campaign",
+      "pdays",
+      "previous",
+      "emp.var.rate",
+      "cons.price.idx",
+      "cons.conf.idx",
+      "euribor3m",
+      "nr.employed",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "month",
+      "day_of_week",
+      "poutcome"
+    ],
+    "excluded_features": [
+      "duration"
+    ]
+  },
+  "cv_comparison": [
+    {
+      "model": "Dummy (Most Frequent)",
+      "accuracy_mean": 0.8904,
+      "precision_mean": 0.0,
+      "recall_mean": 0.0,
+      "f1_mean": 0.0,
+      "avg_precision_mean": 0.1096,
+      "roc_auc_mean": 0.5
+    },
+    {
+      "model": "Logistic Regression (Default)",
+      "accuracy_mean": 0.9026,
+      "precision_mean": 0.6605,
+      "recall_mean": 0.2161,
+      "f1_mean": 0.323,
+      "avg_precision_mean": 0.4356,
+      "roc_auc_mean": 0.7746
+    },
+    {
+      "model": "Logistic Regression (Balanced)",
+      "accuracy_mean": 0.817,
+      "precision_mean": 0.3258,
+      "recall_mean": 0.6207,
+      "f1_mean": 0.4266,
+      "avg_precision_mean": 0.43,
+      "roc_auc_mean": 0.7713
+    },
+    {
+      "model": "Random Forest (Default)",
+      "accuracy_mean": 0.9014,
+      "precision_mean": 0.655,
+      "recall_mean": 0.2022,
+      "f1_mean": 0.3062,
+      "avg_precision_mean": 0.4521,
+      "roc_auc_mean": 0.7746
+    },
+    {
+      "model": "Random Forest (Balanced)",
+      "accuracy_mean": 0.8583,
+      "precision_mean": 0.4013,
+      "recall_mean": 0.5903,
+      "f1_mean": 0.477,
+      "avg_precision_mean": 0.447,
+      "roc_auc_mean": 0.7789
+    }
+  ],
+  "selected_model": "Random Forest (Balanced)",
+  "dummy_test_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.8908,
+    "precision_yes": 0.0,
+    "recall_yes": 0.0,
+    "f1_yes": 0.0,
+    "average_precision": 0.1092,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        734,
+        0
+      ],
+      [
+        90,
+        0
+      ]
+    ],
+    "predicted_positive_count": 0,
+    "predicted_positive_rate": 0.0
+  },
+  "final_test_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.8629,
+    "precision_yes": 0.408,
+    "recall_yes": 0.5667,
+    "f1_yes": 0.4744,
+    "average_precision": 0.4348,
+    "roc_auc": 0.7708,
+    "confusion_matrix": [
+      [
+        660,
+        74
+      ],
+      [
+        39,
+        51
+      ]
+    ],
+    "predicted_positive_count": 125,
+    "predicted_positive_rate": 0.1517
+  },
+  "threshold_analysis": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.5813,
+      "precision_yes": 0.1772,
+      "recall_yes": 0.7778,
+      "f1_yes": 0.2887,
+      "average_precision": 0.4348,
+      "roc_auc": 0.7708,
+      "confusion_matrix": [
+        [
+          409,
+          325
+        ],
+        [
+          20,
+          70
+        ]
+      ],
+      "predicted_positive_count": 395,
+      "predicted_positive_rate": 0.4794
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.8143,
+      "precision_yes": 0.324,
+      "recall_yes": 0.6444,
+      "f1_yes": 0.4312,
+      "average_precision": 0.4348,
+      "roc_auc": 0.7708,
+      "confusion_matrix": [
+        [
+          613,
+          121
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "predicted_positive_count": 179,
+      "predicted_positive_rate": 0.2172
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8629,
+      "precision_yes": 0.408,
+      "recall_yes": 0.5667,
+      "f1_yes": 0.4744,
+      "average_precision": 0.4348,
+      "roc_auc": 0.7708,
+      "confusion_matrix": [
+        [
+          660,
+          74
+        ],
+        [
+          39,
+          51
+        ]
+      ],
+      "predicted_positive_count": 125,
+      "predicted_positive_rate": 0.1517
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8859,
+      "precision_yes": 0.4778,
+      "recall_yes": 0.4778,
+      "f1_yes": 0.4778,
+      "average_precision": 0.4348,
+      "roc_auc": 0.7708,
+      "confusion_matrix": [
+        [
+          687,
+          47
+        ],
+        [
+          47,
+          43
+        ]
+      ],
+      "predicted_positive_count": 90,
+      "predicted_positive_rate": 0.1092
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.8896,
+      "precision_yes": 0.4933,
+      "recall_yes": 0.4111,
+      "f1_yes": 0.4485,
+      "average_precision": 0.4348,
+      "roc_auc": 0.7708,
+      "confusion_matrix": [
+        [
+          696,
+          38
+        ],
+        [
+          53,
+          37
+        ]
+      ],
+      "predicted_positive_count": 75,
+      "predicted_positive_rate": 0.091
+    }
+  ],
+  "sample_misclassifications": {
+    "false_positive": {
+      "age": 59,
+      "campaign": 4,
+      "pdays": 999,
+      "previous": 0,
+      "emp.var.rate": -1.8,
+      "cons.price.idx": 93.075,
+      "cons.conf.idx": -47.1,
+      "euribor3m": 1.453,
+      "nr.employed": 5099.1,
+      "job": "retired",
+      "marital": "married",
+      "education": "basic.4y",
+      "default": "no",
+      "housing": "no",
+      "loan": "no",
+      "contact": "telephone",
+      "month": "apr",
+      "day_of_week": "tue",
+      "poutcome": "nonexistent",
+      "actual": "no",
+      "predicted": "yes",
+      "prob_yes": 0.5379
+    },
+    "false_negative": {
+      "age": 52,
+      "campaign": 1,
+      "pdays": 999,
+      "previous": 0,
+      "emp.var.rate": 1.4,
+      "cons.price.idx": 93.444,
+      "cons.conf.idx": -36.1,
+      "euribor3m": 4.966,
+      "nr.employed": 5228.1,
+      "job": "blue-collar",
+      "marital": "married",
+      "education": "basic.9y",
+      "default": "no",
+      "housing": "no",
+      "loan": "no",
+      "contact": "cellular",
+      "month": "aug",
+      "day_of_week": "fri",
+      "poutcome": "nonexistent",
+      "actual": "yes",
+      "predicted": "no",
+      "prob_yes": 0.2642
+    }
+  }
+}
