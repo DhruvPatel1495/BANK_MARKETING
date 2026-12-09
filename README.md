@@ -11,7 +11,7 @@ A pre-call propensity classifier that estimates whether a bank client is likely 
 ## 1. System Requirements & Setup
 
 - **Python:** 3.10 or later (verified on Python 3.13.14; no GPU required)
-- **Dependencies:** `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `joblib`, `fastapi`, `uvicorn`, `pytest`, `httpx`
+- **Dependencies:** `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `joblib`, `fastapi`, `uvicorn`, `streamlit`, `pytest`, `httpx`
 
 Install the required dependencies from within the `BANK_MARKETING` directory:
 
@@ -36,6 +36,7 @@ BANK_MARKETING/
 ├── train.py                         # EDA, leakage-safe preprocessing, 5-fold CV, test evaluation, and Joblib export
 ├── predict.py                       # CLI prediction script (does not require `duration`)
 ├── app.py                           # Optional FastAPI dashboard (`/`) and `/predict` endpoint
+├── streamlit_app.py                 # Optional interactive Streamlit demo UI
 ├── sample_input.json                # Example customer record with 19 permitted pre-call features
 ├── test_project.py                  # Verification and validation test suite
 ├── model.joblib                     # Fitted preprocessing and classifier pipeline
@@ -83,6 +84,12 @@ python -m uvicorn app:app --reload
 ```
 - **`http://127.0.0.1:8000/`** — Interactive dashboard displaying model metrics, visualizations, and a live pre-call prediction form.
 - **`http://127.0.0.1:8000/docs`** — Interactive Swagger API documentation for `/health` and `POST /predict`. The prediction endpoint accepts `sample_input.json` without requiring `duration`.
+
+### 5. Launch the Interactive Streamlit Demo UI
+```bash
+python -m streamlit run streamlit_app.py
+```
+- Opens a dropdown-driven demo UI with live pre-call scoring, threshold slider, model metrics, EDA charts, and misclassification examples.
 
 ---
 

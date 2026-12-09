@@ -9,6 +9,7 @@ import joblib
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
+from streamlit.testing.v1 import AppTest
 
 from app import app
 from predict import REQUIRED_FEATURES, load_model, predict_customer
@@ -115,3 +116,12 @@ def test_fastapi_endpoints():
     assert data["prediction"] in {"yes", "no"}
     assert 0.0 <= data["probability_yes"] <= 1.0
     assert data["duration_used"] is False
+
+
+def test_streamlit_app_renders_and_predicts():
+    at = AppTest.from_file(str(BASE_DIR / "streamlit_app.py"))
+    at.run(timeout=30)
+    assert not at.exception
+    assert len(at.title) > 0
+    assert "Bank Marketing Subscription Prediction" in at.title[0].value
+
