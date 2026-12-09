@@ -2,9 +2,9 @@
 
 A pre-call propensity classifier that estimates whether a bank client is likely to subscribe to a term deposit (`y = yes/no`) before a marketing contact is made. The model deliberately excludes post-call information (`duration`) to prevent data leakage and support realistic pre-call predictions.
 
-**Key Results — `Random Forest (Balanced)`:**
-- **5-Fold Stratified CV (Train, `n = 3,295`):** F1 (`yes`) = `0.4770` | Recall (`yes`) = `0.5903` | Avg Precision = `0.4470` | ROC-AUC = `0.7789`
-- **Held-Out Test (`n = 824`, `threshold = 0.5`):** Accuracy = `0.8629` | Precision (`yes`) = `0.4080` | Recall (`yes`) = `0.5667` | F1 (`yes`) = `0.4744` | Avg Precision = `0.4348` | ROC-AUC = `0.7708`
+**Key Results — `Random Forest (Weighted 1:5)`:**
+- **5-Fold Stratified CV (Train, `n = 3,295`):** Accuracy = `0.8734` | Precision (`yes`) = `0.4402` | Recall (`yes`) = `0.5543` | F1 (`yes`) = `0.4892` | Avg Precision = `0.4461` | ROC-AUC = `0.7785`
+- **Held-Out Test (`n = 824`, `threshold = 0.5`):** Accuracy = `0.8883` | Precision (`yes`) = `0.4891` | Recall (`yes`) = `0.5000` | F1 (`yes`) = `0.4945` | Avg Precision = `0.4379` | ROC-AUC = `0.7746`
 
 ---
 
@@ -63,7 +63,7 @@ Example output:
 ```json
 {
   "prediction": "yes",
-  "probability_yes": 0.965,
+  "probability_yes": 0.9568,
   "threshold": 0.5,
   "duration_used": false
 }
@@ -130,26 +130,26 @@ The models were evaluated using 5-fold `StratifiedKFold(n_splits=5, shuffle=True
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Dummy (Most Frequent) | 0.8904 | 0.0000 | 0.0000 | 0.0000 | 0.1096 | 0.5000 |
 | Logistic Regression (Default) | 0.9026 | 0.6605 | 0.2161 | 0.3230 | 0.4356 | 0.7746 |
-| Logistic Regression (Balanced) | 0.8170 | 0.3258 | 0.6207 | 0.4266 | 0.4300 | 0.7713 |
+| Logistic Regression (Weighted 1:4) | 0.8777 | 0.4529 | 0.5349 | 0.4888 | 0.4321 | 0.7717 |
 | Random Forest (Default) | 0.9014 | 0.6550 | 0.2022 | 0.3062 | 0.4521 | 0.7746 |
-| **Random Forest (Balanced)** | **0.8583** | **0.4013** | **0.5903** | **0.4770** | **0.4470** | **0.7789** |
+| **Random Forest (Weighted 1:5)** | **0.8734** | **0.4402** | **0.5543** | **0.4892** | **0.4461** | **0.7785** |
 
-**Effect of class imbalance:** Since approximately 89% of the records belong to the `no` class, unweighted classifiers can achieve high accuracy by favoring `no` predictions. However, this comes at the cost of low subscriber recall (~90.1–90.3% accuracy but only ~0.20–0.22 recall). Using `class_weight="balanced"` gives greater weight to the minority class, improving recall to `0.5903`–`0.6207` and substantially increasing F1.
+**Effect of class imbalance:** Since approximately 89% of the records belong to the `no` class, unweighted classifiers can achieve high accuracy by favoring `no` predictions (~90.1–90.3% accuracy, but only ~0.20–0.22 recall). Tuning positive class weights (`1:4` for Logistic Regression and `1:5` for Random Forest) gives greater weight to the minority class, lifting recall to `0.5349`–`0.5543` and F1 to `0.4888`–`0.4892` while keeping accuracy around `87.3%`–`87.8%`.
 
 ---
 
 ## 7. Final Test Evaluation & Error Analysis (Task 4)
 
-**Selected model:** `Random Forest (Balanced)` (`n_estimators=300`, `max_depth=10`, `min_samples_leaf=5`, `class_weight="balanced"`, `random_state=42`). It was selected because it achieved the highest 5-fold cross-validation F1 (`0.4770`) and ROC-AUC (`0.7789`) among the evaluated models.
+**Selected model:** `Random Forest (Weighted 1:5)` (`n_estimators=300`, `max_depth=10`, `min_samples_leaf=5`, `class_weight={0: 1, 1: 5}`, `random_state=42`). It was selected because it achieved the highest 5-fold cross-validation F1 (`0.4892`) and ROC-AUC (`0.7785`) among the evaluated models.
 
 **Held-out test results (`n = 824`, `90` positives, `threshold = 0.5`):**
-- **Accuracy:** `0.8629` (vs. Dummy baseline `0.8908`)
-- **Precision (`yes`):** `0.4080`
-- **Recall (`yes`):** `0.5667` (`51` of `90` subscribers identified)
-- **F1 (`yes`):** `0.4744`
-- **Average Precision:** `0.4348` (vs. `0.1092` positive-rate baseline)
-- **ROC-AUC:** `0.7708`
-- **Confusion Matrix (`[[TN, FP], [FN, TP]]`):** `[[660, 74], [39, 51]]`
+- **Accuracy:** `0.8883` (vs. Dummy baseline `0.8908`)
+- **Precision (`yes`):** `0.4891`
+- **Recall (`yes`):** `0.5000` (`45` of `90` subscribers identified)
+- **F1 (`yes`):** `0.4945`
+- **Average Precision:** `0.4379` (vs. `0.1092` positive-rate baseline)
+- **ROC-AUC:** `0.7746`
+- **Confusion Matrix (`[[TN, FP], [FN, TP]]`):** `[[687, 47], [45, 45]]`
 
 **Why predicting `no` for every record produces high accuracy but has limited practical value:**
 Always predicting `no` achieves `89.08%` test accuracy because `89.08%` of clients did not subscribe. However, it produces `0.00%` recall for the `yes` class, meaning it identifies **zero** potential subscribers and misses every possible conversion.
@@ -158,17 +158,17 @@ Always predicting `no` achieves `89.08%` test accuracy because `89.08%` of clien
 
 | Threshold | Predicted `yes` Calls | % of Leads Called | Precision (`yes`) | Recall (`yes`) | F1 (`yes`) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.30 | 395 | 47.94% | 0.1772 | 0.7778 | 0.2887 |
-| 0.40 | 179 | 21.72% | 0.3240 | 0.6444 | 0.4312 |
-| **0.50** | **125** | **15.17%** | **0.4080** | **0.5667** | **0.4744** |
-| 0.60 | 90 | 10.92% | 0.4778 | 0.4778 | 0.4778 |
-| 0.70 | 75 | 9.10% | 0.4933 | 0.4111 | 0.4485 |
+| 0.30 | 185 | 22.45% | 0.3189 | 0.6556 | 0.4291 |
+| 0.40 | 124 | 15.05% | 0.4113 | 0.5667 | 0.4766 |
+| **0.50** | **92** | **11.17%** | **0.4891** | **0.5000** | **0.4945** |
+| 0.60 | 78 | 9.47% | 0.4872 | 0.4222 | 0.4524 |
+| 0.70 | 49 | 5.95% | 0.4898 | 0.2667 | 0.3453 |
 
-A lower threshold (for example, `0.30`) captures `77.8%` of subscribers but requires contacting `47.9%` of all leads (`395` calls), with `17.7%` precision. Higher thresholds (`0.60`–`0.70`) reduce the outreach workload to `75`–`90` calls (`9.1%`–`10.9%` of leads) and improve precision to `47.8%`–`49.3%`, which may be preferable when agent capacity is limited.
+A lower threshold (for example, `0.30`) captures `65.6%` of subscribers by contacting `22.5%` of all leads (`185` calls), with `31.9%` precision. Higher thresholds (`0.60`–`0.70`) reduce the outreach workload to `49`–`78` calls (`5.9%`–`9.5%` of leads) at ~`48.7%`–`49.0%` precision, which may be preferable when agent capacity is limited.
 
 **Example Misclassifications (from `metrics.json`):**
-- **False Positive (`prob_yes = 0.5379`, predicted `yes`, actual `no`):** Age 59, `retired`, contacted in `apr`, favorable macroeconomic environment (`emp.var.rate = -1.8`, `euribor3m = 1.453`), `poutcome = nonexistent`, `campaign = 4`. Age and macroeconomic regime look similar to converting clients, even though four campaign contacts did not convert.
-- **False Negative (`prob_yes = 0.2642`, predicted `no`, actual `yes`):** Age 52, `blue-collar`, contacted in `aug`, high interest/employment regime (`emp.var.rate = 1.4`, `euribor3m = 4.966`, `nr.employed = 5228.1`), `poutcome = nonexistent`. Historically, contacts during high-`euribor3m` / `nonexistent` previous outcome periods convert infrequently, so the model scored this lead low despite the client subscribing.
+- **False Positive (`prob_yes = 0.7581`, predicted `yes`, actual `no`):** Age 28, `self-employed`, `university.degree`, contacted in `jun` via `cellular`, favorable macroeconomic environment (`emp.var.rate = -2.9`, `euribor3m = 1.266`, `nr.employed = 5076.2`), `poutcome = nonexistent`, `campaign = 2`. Low interest rates and cellular contact during `jun` strongly resemble subscribing profiles, even though this client did not subscribe.
+- **False Negative (`prob_yes = 0.1752`, predicted `no`, actual `yes`):** Age 52, `blue-collar`, contacted in `aug`, high interest/employment regime (`emp.var.rate = 1.4`, `euribor3m = 4.966`, `nr.employed = 5228.1`), `poutcome = nonexistent`. Historically, contacts during high-`euribor3m` / `nonexistent` previous outcome periods convert infrequently, so the model scored this lead low despite the client subscribing.
 
 ---
 
@@ -187,6 +187,7 @@ A lower threshold (for example, `0.30`) captures `77.8%` of subscribers but requ
   - `bank-additional.csv` contains 4,119 rows (a 10% sample) from a Portuguese banking campaign conducted between 2008 and 2010. Its macroeconomic indicators (`euribor3m`, `nr.employed`, `emp.var.rate`) therefore reflect historical conditions that may change over time.
   - Although `Binarizer(threshold=998)` identifies `pdays = 999` through a separate binary indicator, the raw `pdays` feature still retains the value `999` in the scaled numeric branch rather than replacing it with a separately imputed number of days.
   - Features such as `month` and `contact` describe campaign scheduling decisions rather than purely static client characteristics.
+  - Because post-call `duration` is excluded to avoid leakage, pre-call accuracy naturally plateaus around `89%`–`90%` across linear, random forest, and gradient-boosted models; customers with identical pre-call attributes can still respond differently once the call takes place.
 - **References and AI disclosure:**
   - Dataset citation: Moro, S., Cortez, P., & Rita, P. (2014). *A Data-Driven Approach to Predict the Success of Bank Telemarketing*. Decision Support Systems, 62, 22–31.
   - Implementation was informed by the official documentation for `scikit-learn`, `pandas`, `matplotlib`, `joblib`, and `fastapi`.

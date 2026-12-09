@@ -211,17 +211,17 @@ def build_models() -> dict:
         "Logistic Regression (Default)": LogisticRegression(
             C=0.1, max_iter=1000, random_state=RANDOM_STATE
         ),
-        "Logistic Regression (Balanced)": LogisticRegression(
-            C=0.1, max_iter=1000, class_weight="balanced", random_state=RANDOM_STATE
+        "Logistic Regression (Weighted 1:4)": LogisticRegression(
+            C=0.1, max_iter=1000, class_weight={0: 1, 1: 4}, random_state=RANDOM_STATE
         ),
         "Random Forest (Default)": RandomForestClassifier(
             n_estimators=300, max_depth=10, min_samples_leaf=5, random_state=RANDOM_STATE
         ),
-        "Random Forest (Balanced)": RandomForestClassifier(
+        "Random Forest (Weighted 1:5)": RandomForestClassifier(
             n_estimators=300,
             max_depth=10,
             min_samples_leaf=5,
-            class_weight="balanced",
+            class_weight={0: 1, 1: 5},
             random_state=RANDOM_STATE,
         ),
     }

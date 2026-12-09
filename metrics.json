@@ -95,13 +95,13 @@
       "roc_auc_mean": 0.7746
     },
     {
-      "model": "Logistic Regression (Balanced)",
-      "accuracy_mean": 0.817,
-      "precision_mean": 0.3258,
-      "recall_mean": 0.6207,
-      "f1_mean": 0.4266,
-      "avg_precision_mean": 0.43,
-      "roc_auc_mean": 0.7713
+      "model": "Logistic Regression (Weighted 1:4)",
+      "accuracy_mean": 0.8777,
+      "precision_mean": 0.4529,
+      "recall_mean": 0.5349,
+      "f1_mean": 0.4888,
+      "avg_precision_mean": 0.4321,
+      "roc_auc_mean": 0.7717
     },
     {
       "model": "Random Forest (Default)",
@@ -113,16 +113,16 @@
       "roc_auc_mean": 0.7746
     },
     {
-      "model": "Random Forest (Balanced)",
-      "accuracy_mean": 0.8583,
-      "precision_mean": 0.4013,
-      "recall_mean": 0.5903,
-      "f1_mean": 0.477,
-      "avg_precision_mean": 0.447,
-      "roc_auc_mean": 0.7789
+      "model": "Random Forest (Weighted 1:5)",
+      "accuracy_mean": 0.8734,
+      "precision_mean": 0.4402,
+      "recall_mean": 0.5543,
+      "f1_mean": 0.4892,
+      "avg_precision_mean": 0.4461,
+      "roc_auc_mean": 0.7785
     }
   ],
-  "selected_model": "Random Forest (Balanced)",
+  "selected_model": "Random Forest (Weighted 1:5)",
   "dummy_test_metrics": {
     "threshold": 0.5,
     "accuracy": 0.8908,
@@ -146,156 +146,156 @@
   },
   "final_test_metrics": {
     "threshold": 0.5,
-    "accuracy": 0.8629,
-    "precision_yes": 0.408,
-    "recall_yes": 0.5667,
-    "f1_yes": 0.4744,
-    "average_precision": 0.4348,
-    "roc_auc": 0.7708,
+    "accuracy": 0.8883,
+    "precision_yes": 0.4891,
+    "recall_yes": 0.5,
+    "f1_yes": 0.4945,
+    "average_precision": 0.4379,
+    "roc_auc": 0.7746,
     "confusion_matrix": [
       [
-        660,
-        74
+        687,
+        47
       ],
       [
-        39,
-        51
+        45,
+        45
       ]
     ],
-    "predicted_positive_count": 125,
-    "predicted_positive_rate": 0.1517
+    "predicted_positive_count": 92,
+    "predicted_positive_rate": 0.1117
   },
   "threshold_analysis": [
     {
       "threshold": 0.3,
-      "accuracy": 0.5813,
-      "precision_yes": 0.1772,
-      "recall_yes": 0.7778,
-      "f1_yes": 0.2887,
-      "average_precision": 0.4348,
-      "roc_auc": 0.7708,
+      "accuracy": 0.8095,
+      "precision_yes": 0.3189,
+      "recall_yes": 0.6556,
+      "f1_yes": 0.4291,
+      "average_precision": 0.4379,
+      "roc_auc": 0.7746,
       "confusion_matrix": [
         [
-          409,
-          325
+          608,
+          126
         ],
         [
-          20,
-          70
+          31,
+          59
         ]
       ],
-      "predicted_positive_count": 395,
-      "predicted_positive_rate": 0.4794
+      "predicted_positive_count": 185,
+      "predicted_positive_rate": 0.2245
     },
     {
       "threshold": 0.4,
-      "accuracy": 0.8143,
-      "precision_yes": 0.324,
-      "recall_yes": 0.6444,
-      "f1_yes": 0.4312,
-      "average_precision": 0.4348,
-      "roc_auc": 0.7708,
-      "confusion_matrix": [
-        [
-          613,
-          121
-        ],
-        [
-          32,
-          58
-        ]
-      ],
-      "predicted_positive_count": 179,
-      "predicted_positive_rate": 0.2172
-    },
-    {
-      "threshold": 0.5,
-      "accuracy": 0.8629,
-      "precision_yes": 0.408,
+      "accuracy": 0.8641,
+      "precision_yes": 0.4113,
       "recall_yes": 0.5667,
-      "f1_yes": 0.4744,
-      "average_precision": 0.4348,
-      "roc_auc": 0.7708,
+      "f1_yes": 0.4766,
+      "average_precision": 0.4379,
+      "roc_auc": 0.7746,
       "confusion_matrix": [
         [
-          660,
-          74
+          661,
+          73
         ],
         [
           39,
           51
         ]
       ],
-      "predicted_positive_count": 125,
-      "predicted_positive_rate": 0.1517
+      "predicted_positive_count": 124,
+      "predicted_positive_rate": 0.1505
     },
     {
-      "threshold": 0.6,
-      "accuracy": 0.8859,
-      "precision_yes": 0.4778,
-      "recall_yes": 0.4778,
-      "f1_yes": 0.4778,
-      "average_precision": 0.4348,
-      "roc_auc": 0.7708,
+      "threshold": 0.5,
+      "accuracy": 0.8883,
+      "precision_yes": 0.4891,
+      "recall_yes": 0.5,
+      "f1_yes": 0.4945,
+      "average_precision": 0.4379,
+      "roc_auc": 0.7746,
       "confusion_matrix": [
         [
           687,
           47
         ],
         [
-          47,
-          43
+          45,
+          45
         ]
       ],
-      "predicted_positive_count": 90,
-      "predicted_positive_rate": 0.1092
+      "predicted_positive_count": 92,
+      "predicted_positive_rate": 0.1117
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8883,
+      "precision_yes": 0.4872,
+      "recall_yes": 0.4222,
+      "f1_yes": 0.4524,
+      "average_precision": 0.4379,
+      "roc_auc": 0.7746,
+      "confusion_matrix": [
+        [
+          694,
+          40
+        ],
+        [
+          52,
+          38
+        ]
+      ],
+      "predicted_positive_count": 78,
+      "predicted_positive_rate": 0.0947
     },
     {
       "threshold": 0.7,
       "accuracy": 0.8896,
-      "precision_yes": 0.4933,
-      "recall_yes": 0.4111,
-      "f1_yes": 0.4485,
-      "average_precision": 0.4348,
-      "roc_auc": 0.7708,
+      "precision_yes": 0.4898,
+      "recall_yes": 0.2667,
+      "f1_yes": 0.3453,
+      "average_precision": 0.4379,
+      "roc_auc": 0.7746,
       "confusion_matrix": [
         [
-          696,
-          38
+          709,
+          25
         ],
         [
-          53,
-          37
+          66,
+          24
         ]
       ],
-      "predicted_positive_count": 75,
-      "predicted_positive_rate": 0.091
+      "predicted_positive_count": 49,
+      "predicted_positive_rate": 0.0595
     }
   ],
   "sample_misclassifications": {
     "false_positive": {
-      "age": 59,
-      "campaign": 4,
+      "age": 28,
+      "campaign": 2,
       "pdays": 999,
       "previous": 0,
-      "emp.var.rate": -1.8,
-      "cons.price.idx": 93.075,
-      "cons.conf.idx": -47.1,
-      "euribor3m": 1.453,
-      "nr.employed": 5099.1,
-      "job": "retired",
-      "marital": "married",
-      "education": "basic.4y",
+      "emp.var.rate": -2.9,
+      "cons.price.idx": 92.963,
+      "cons.conf.idx": -40.8,
+      "euribor3m": 1.266,
+      "nr.employed": 5076.2,
+      "job": "self-employed",
+      "marital": "single",
+      "education": "university.degree",
       "default": "no",
       "housing": "no",
       "loan": "no",
-      "contact": "telephone",
-      "month": "apr",
-      "day_of_week": "tue",
+      "contact": "cellular",
+      "month": "jun",
+      "day_of_week": "mon",
       "poutcome": "nonexistent",
       "actual": "no",
       "predicted": "yes",
-      "prob_yes": 0.5379
+      "prob_yes": 0.7581
     },
     "false_negative": {
       "age": 52,
@@ -319,7 +319,7 @@
       "poutcome": "nonexistent",
       "actual": "yes",
       "predicted": "no",
-      "prob_yes": 0.2642
+      "prob_yes": 0.1752
     }
   }
 }
